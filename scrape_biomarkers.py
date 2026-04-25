@@ -12,7 +12,7 @@ import argparse
 import requests
 from playwright.sync_api import sync_playwright
 
-BASE_API = "https://production-member-app-mid-lhuqotpy2a-ue.a.run.app"
+BASE_API = "https://member-app-mid.functionhealth.com"
 OUTPUT_CSV = "biomarkers.csv"
 CSV_HEADERS = [
     "Biomarker Name",
@@ -47,6 +47,8 @@ def get_auth_token(email: str, password: str) -> str:
         page.goto("https://my.functionhealth.com/login", wait_until="networkidle")
         page.wait_for_selector('input[placeholder="Email"]', timeout=15000)
         page.fill('input[placeholder="Email"]', email)
+        page.click('button:has-text("Continue")')
+        page.wait_for_selector('input[type="password"]', timeout=15000)
         page.fill('input[type="password"]', password)
         page.click('button:has-text("Log in")')
         page.wait_for_url(lambda url: "login" not in url, timeout=30000)
